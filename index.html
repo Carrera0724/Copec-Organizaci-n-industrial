@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>COPEC - Integración Vertical</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body {
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  background: #eef2f7;
+}
+
+header {
+  background: linear-gradient(135deg, #002f6c, #00509e);
+  color: white;
+  padding: 50px;
+  text-align: center;
+}
+
+section {
+  max-width: 1100px;
+  margin: auto;
+  padding: 30px;
+}
+
+.card {
+  background: white;
+  padding: 30px;
+  margin: 25px 0;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+h2 {
+  color: #002f6c;
+}
+
+.highlight {
+  background: #d9ecff;
+  padding: 10px;
+  border-left: 5px solid #00509e;
+  margin: 15px 0;
+}
+
+.slider-container {
+  text-align: center;
+}
+
+footer {
+  background: #002f6c;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Integración Vertical y Tamaño Óptimo</h1>
+  <p>Aplicación al Caso COPEC</p>
+</header>
+
+<section>
+
+<div class="card">
+<h2>📚 Marco Teórico</h2>
+
+<p>
+Según <b>Ronald Coase</b>, las empresas existen porque utilizar el mercado tiene costos (costos de transacción).
+</p>
+
+<p>
+Posteriormente, <b>Oliver Williamson</b> amplía esta idea incorporando problemas de oportunismo, incertidumbre y especificidad de activos.
+</p>
+
+<div class="highlight">
+👉 La empresa reemplaza al mercado cuando organizar internamente es más barato que contratar externamente.
+</div>
+
+<p>
+Sin embargo, a medida que la empresa crece, aparecen <b>costos de coordinación</b>:
+</p>
+
+<ul>
+<li>Burocracia</li>
+<li>Pérdida de eficiencia</li>
+<li>Problemas de agencia</li>
+</ul>
+
+<div class="highlight">
+👉 El tamaño óptimo ocurre cuando los costos de transacción = costos de coordinación.
+</div>
+
+</div>
+
+<div class="card">
+<h2>⛽ Caso COPEC</h2>
+
+<p>
+COPEC es una empresa líder en el mercado energético chileno, caracterizada por una fuerte estrategia de integración vertical.
+</p>
+
+<h3>🔗 Estructura</h3>
+<ul>
+<li><b>Upstream:</b> Importación y almacenamiento</li>
+<li><b>Midstream:</b> Transporte y logística</li>
+<li><b>Downstream:</b> Estaciones de servicio</li>
+</ul>
+
+<h3>🎯 Razones económicas</h3>
+<ul>
+<li>Reducir incertidumbre de suministro</li>
+<li>Evitar dependencia de terceros</li>
+<li>Controlar calidad</li>
+<li>Aprovechar economías de escala</li>
+</ul>
+
+<div class="highlight">
+COPEC internaliza transacciones para minimizar costos y mejorar eficiencia operativa.
+</div>
+
+</div>
+
+<div class="card">
+<h2>📊 Modelo Interactivo</h2>
+
+<p>Mueve el nivel de integración y observa el equilibrio económico:</p>
+
+<div class="slider-container">
+<input type="range" min="0" max="100" value="50" id="slider">
+<p><b>Nivel de Integración:</b> <span id="nivel"></span></p>
+<p>Costos de Transacción: <span id="ct"></span></p>
+<p>Costos de Coordinación: <span id="cc"></span></p>
+</div>
+
+<canvas id="grafico"></canvas>
+
+<p id="interpretacion"></p>
+
+</div>
+
+<div class="card">
+<h2>🧾 Conclusión</h2>
+
+<p>
+El caso COPEC muestra que la integración vertical no es absoluta, sino estratégica.
+</p>
+
+<p>
+Cuando los costos de mercado son altos, la empresa internaliza actividades. Sin embargo, el crecimiento se detiene cuando los costos internos comienzan a superar los beneficios.
+</p>
+
+<div class="highlight">
+👉 Esto confirma la teoría de la firma: el tamaño de la empresa está determinado por un equilibrio económico, no por decisión arbitraria.
+</div>
+
+</div>
+
+</section>
+
+<footer>
+Proyecto Organización Industrial | COPEC | Nivel Avanzado
+</footer>
+
+<script>
+
+let slider = document.getElementById("slider");
+let ctText = document.getElementById("ct");
+let ccText = document.getElementById("cc");
+let nivelText = document.getElementById("nivel");
+let interpretacion = document.getElementById("interpretacion");
+
+let ctx = document.getElementById('grafico').getContext('2d');
+
+let grafico = new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: [],
+        datasets: [
+            {
+                label: 'Costos de Transacción',
+                data: [],
+                borderWidth: 3
+            },
+            {
+                label: 'Costos de Coordinación',
+                data: [],
+                borderWidth: 3
+            }
+        ]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: { position: 'top' }
+        }
+    }
+});
+
+function actualizarGrafico() {
+    let transaccion = [];
+    let coordinacion = [];
+    let labels = [];
+
+    for (let i = 0; i <= 100; i++) {
+        labels.push(i);
+        transaccion.push(100 - i);
+        coordinacion.push(i);
+    }
+
+    grafico.data.labels = labels;
+    grafico.data.datasets[0].data = transaccion;
+    grafico.data.datasets[1].data = coordinacion;
+    grafico.update();
+}
+
+function actualizarTexto() {
+    let x = slider.value;
+    let ct = 100 - x;
+    let cc = x;
+
+    nivelText.innerHTML = x;
+    ctText.innerHTML = ct;
+    ccText.innerHTML = cc;
+
+    if (ct > cc) {
+        interpretacion.innerHTML = "🔵 Conviene más usar el mercado (baja integración)";
+    } else if (ct < cc) {
+        interpretacion.innerHTML = "🟠 Conviene más internalizar (alta integración)";
+    } else {
+        interpretacion.innerHTML = "🟢 Punto óptimo: equilibrio entre ambos costos";
+    }
+}
+
+slider.oninput = actualizarTexto;
+
+actualizarGrafico();
+actualizarTexto();
+
+</script>
+
+</body>
+</html>
